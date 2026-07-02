@@ -1,0 +1,49 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ofGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="ofGradSoft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.16"/>
+    </linearGradient>
+  </defs>
+
+  <!-- outer octagon -->
+  <polygon
+    points="70,10 130,10 190,70 190,130 130,190 70,190 10,130 10,70"
+    fill="#0a0b0f"
+    stroke="url(#ofGrad)"
+    stroke-width="5"
+  />
+
+  <!-- inner octagon (subtle depth) -->
+  <polygon
+    points="70,26 130,26 174,70 174,130 130,174 70,174 26,130 26,70"
+    fill="url(#ofGradSoft)"
+    stroke="url(#ofGrad)"
+    stroke-width="1.5"
+    stroke-opacity="0.5"
+  />
+
+  <!-- corner nodes -->
+  <circle cx="70" cy="10" r="3.5" fill="#5eead4"/>
+  <circle cx="130" cy="10" r="3.5" fill="#5eead4"/>
+  <circle cx="190" cy="70" r="3.5" fill="#a78bfa"/>
+  <circle cx="190" cy="130" r="3.5" fill="#a78bfa"/>
+  <circle cx="130" cy="190" r="3.5" fill="#a78bfa"/>
+  <circle cx="70" cy="190" r="3.5" fill="#a78bfa"/>
+  <circle cx="10" cy="130" r="3.5" fill="#5eead4"/>
+  <circle cx="10" cy="70" r="3.5" fill="#5eead4"/>
+
+  <!-- AI wordmark -->
+  <text
+    x="100" y="124"
+    text-anchor="middle"
+    font-family="'Space Grotesk', 'Inter', system-ui, sans-serif"
+    font-weight="700"
+    font-size="62"
+    fill="url(#ofGrad)"
+  >AI</text>
+</svg>
