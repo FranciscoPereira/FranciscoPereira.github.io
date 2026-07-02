@@ -224,6 +224,12 @@ a { color: inherit; text-decoration: none; }
 .tl-content ul { margin: 0; padding-left: 20px; color: var(--text-dim); font-size: 15px; }
 .tl-content li { margin-bottom: 8px; }
 .tl-content li strong { color: var(--text); }
+.tl-content a, .info-card a {
+  color: var(--accent);
+  border-bottom: 1px solid rgba(94,234,212,0.3);
+  transition: border-color 0.2s ease;
+}
+.tl-content a:hover, .info-card a:hover { border-color: var(--accent); }
 
 /* SKILLS */
 .skills-grid {
