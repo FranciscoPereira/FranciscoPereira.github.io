@@ -77,17 +77,21 @@
           }
         }
       }
+      if (p.lastMove && !done) { // ring on the stone just played
+        var lx = LETTERS.indexOf(p.lastMove[0]), ly = n - p.lastMove.slice(1);
+        s += '<circle cx="' + (lx + 0.5) + '" cy="' + (ly + 0.5) + '" r=".22" fill="none" stroke="' + (stones[p.lastMove] === 'black' ? '#ece7da' : '#1b1d1c') + '" stroke-width=".06"/>';
+      }
       svgHolder.innerHTML = s + '</svg>';
     }
 
     function play(at) {
       if (done) { return; }
-      if (at !== p.answer) {
+      if ([].concat(p.answer).indexOf(at) === -1) {
         reply.textContent = (p.replies && p.replies[at]) || p.wrong;
         return;
       }
       done = true;
-      p.captures.forEach(function (c) { delete stones[c]; });
+      (p.captures || []).forEach(function (c) { delete stones[c]; });
       stones[at] = p.toPlay;
       draw();
       Object.keys(buttons).forEach(function (key) { buttons[key].disabled = true; });

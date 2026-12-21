@@ -41,7 +41,13 @@ C[White passes on moves 2, 4 and 6. This gives Black four stones on the board be
 ;W[hh]WL[604620.841]
 ;B[eh]BL[604446.813]
 ;W[cg]WL[604576.599]
+C[Francisco (Xikkuh): White plays C3. This is the key teaching moment of the game. How should Black respond?
+
+Before you answer, read the sequence. Which moves secure or increase your territory, and which are neutral (dame)? Which moves stop White from making a living shape here? Find White's strongest reply to your move, then choose.]
+TR[cg]
 ;B[bf]BL[604346.295]
+C[Francisco (Xikkuh): Black answers at B4. This is safe, but it was not needed yet. White's stone at C3 cannot make a living shape against correct play, so Black can use this turn on a bigger move. F4 is best, and F5 and H1 are also good. They affect the border, so they change the score.]
+LB[ff:A][fe:B][hi:C]
 ;W[cf]WL[604567.483]
 ;B[ce]BL[604340.819]
 ;W[bg]WL[604563.109]
@@ -66,7 +72,7 @@ C[White passes on moves 2, 4 and 6. This gives Black four stones on the board be
 ;B[ei]BL[603977.333]
 ;W[hi]WL[604144.154]
 ;B[ah]BL[603955.276]
-C[Francisco (Xikkuh): Black plays A2. The five-stone White group at B2, B3, C3, C4 and D3 is now in atari, with A3 as its only liberty. Pause and identify the endangered group before moving on. The five stones are marked with triangles and A3 is marked A.]
+C[Francisco (Xikkuh): Black plays A2. Well played, Vignesh! The five-stone White group at B2, B3, C3, C4 and D3 is now in atari, with A3 as its only liberty. The five stones are marked with triangles and A3 is marked A.]
 TR[bh][bg][cg][cf][dg]
 LB[ag:A]
 ;W[ci]WL[604111.762]
