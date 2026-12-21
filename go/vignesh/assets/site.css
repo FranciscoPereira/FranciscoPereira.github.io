@@ -1,0 +1,151 @@
+@font-face{font-family:"Kaisei Tokumin";font-weight:500;font-display:swap;src:url(fonts/kaisei-tokumin-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Kaisei Tokumin";font-weight:700;font-display:swap;src:url(fonts/kaisei-tokumin-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:400;font-display:swap;src:url(fonts/zen-kaku-gothic-new-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-display:swap;src:url(fonts/zen-kaku-gothic-new-latin-700-normal.woff2) format("woff2")}
+
+:root{
+  color-scheme:dark;
+  --room:#18221e;      /* page */
+  --mat:#202d27;       /* raised surfaces */
+  --seam:#3a4b42;      /* borders */
+  --shell:#ece7da;     /* text, white stones */
+  --moss:#abb8ae;      /* secondary text */
+  --slate:#1b1d1c;     /* black stones */
+  --kaya:#d2a45f;      /* board */
+  --kaya-line:#4a3517; /* lines on the board */
+  --kaya-light:#e6bd80;/* links */
+  --display:"Kaisei Tokumin",Georgia,serif;
+  --body:"Zen Kaku Gothic New",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--room);color:var(--shell);font:400 1.0625rem/1.65 var(--body)}
+.wrap{max-width:1140px;margin:0 auto;padding-left:24px;padding-right:24px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6vw,4.5rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:700}
+h3{font-size:1.25rem;font-weight:500}
+p{margin:0 0 1em;max-width:66ch}
+a{color:var(--kaya-light);text-underline-offset:.2em}
+a:hover{color:var(--shell)}
+:focus-visible{outline:3px solid var(--kaya-light);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--shell);color:var(--slate);padding:8px 14px;z-index:9}
+.skip:focus{left:8px}
+
+/* Header and footer */
+.site-head{border-bottom:1px solid var(--seam)}
+.site-head .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 28px;padding-top:14px;padding-bottom:14px}
+.site-name{display:flex;align-items:center;gap:12px;font:700 1.15rem var(--display);color:var(--shell);text-decoration:none}
+.site-name::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--shell);box-shadow:12px 0 0 -1px var(--room),12px 0 0 0 var(--moss);margin-right:12px}
+.site-head nav{display:flex;gap:24px}
+.site-head nav a{color:var(--moss);text-decoration:none;padding:6px 0}
+.site-head nav a:hover,.site-head nav a[aria-current]{color:var(--shell)}
+.site-head nav a[aria-current]{box-shadow:0 2px 0 var(--kaya)}
+.site-foot{border-top:1px solid var(--seam);margin-top:88px;padding:28px 0 40px;color:var(--moss);font-size:.95rem}
+.site-foot p{margin:0}
+
+/* Buttons */
+.button{display:inline-block;font:700 1rem var(--body);padding:11px 20px;border-radius:4px;border:1px solid var(--shell);background:var(--shell);color:var(--slate);text-decoration:none;cursor:pointer}
+.button:hover{background:var(--kaya-light);border-color:var(--kaya-light);color:var(--slate)}
+.button.quiet{background:transparent;color:var(--shell);border-color:var(--seam)}
+.button.quiet:hover{border-color:var(--shell);color:var(--shell)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Home: title and reading problem */
+.opening{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:40px 72px;align-items:center;padding-top:56px;padding-bottom:72px}
+.opening h1{margin-bottom:24px}
+.opening .intro{font-size:1.2rem;color:var(--moss);max-width:34ch;margin-bottom:28px}
+.opening:not(.has-problem){grid-template-columns:1fr}
+.problem h2{position:relative;font-size:1.35rem;margin:36px 0 6px}
+.problem p{margin:0;color:var(--moss)}
+.problem .reply{min-height:3.3em;margin-top:6px;color:var(--shell)}
+.goban{position:relative;border:10px solid var(--kaya);aspect-ratio:1;background:var(--kaya);border-radius:3px;box-shadow:0 10px 0 -2px #8d6833,0 26px 40px -10px rgba(0,0,0,.55)}
+.goban svg{position:absolute;inset:0;width:100%;height:100%}
+.goban button{position:absolute;padding:0;border:0;background:none;border-radius:50%;cursor:pointer}
+.goban button:hover,.goban button:focus-visible{background:rgba(27,29,28,.45)}
+.goban button:focus-visible{outline-color:var(--slate);outline-offset:0}
+.goban button[disabled]{pointer-events:none}
+
+/* Lesson list: a strip of the board with numbered stones */
+.lessons h2{margin-bottom:24px}
+.lesson-list{list-style:none;margin:0;padding:0;background:linear-gradient(90deg,var(--kaya) 96px,var(--mat) 96px);border-radius:3px;overflow:hidden}
+.lesson-list li{position:relative;display:grid;grid-template-columns:96px 1fr;align-items:center;min-height:128px;
+  background:linear-gradient(var(--kaya-line),var(--kaya-line)) 47px 0/2px 100% no-repeat,linear-gradient(var(--kaya-line),var(--kaya-line)) 0 50%/96px 2px no-repeat}
+.lesson-list li+li .about{border-top:1px solid var(--seam)}
+.lesson-list .about{height:100%;padding:22px 28px;display:flex;flex-direction:column;justify-content:center}
+.lesson-list .about p{margin:4px 0 0;color:var(--moss)}
+.lesson-list h3 a{color:var(--shell);text-decoration:none}
+.lesson-list h3 a::after{content:"";position:absolute;inset:0}
+.lesson-list li:hover h3 a{color:var(--kaya-light);text-decoration:underline}
+.stone{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;margin:auto;font:700 1.4rem/1 var(--body);background:var(--slate);color:var(--shell);box-shadow:0 2px 3px rgba(40,25,5,.45)}
+li:nth-child(even) .stone{background:var(--shell);color:var(--slate)}
+
+/* Lesson page */
+.page-head{padding-top:48px;padding-bottom:32px}
+.page-head .number{display:block;font:500 1.15rem var(--display);color:var(--kaya-light);margin-bottom:8px}
+.page-head h1{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:20px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 40px;margin:0}
+.facts dt{color:var(--moss);font-size:.95rem}
+.facts dd{margin:0;font-weight:700}
+.section{margin-top:64px}
+.section>h2{margin-bottom:20px}
+.hint{color:var(--moss);margin-top:16px}
+.board-error{padding:20px;border:1px solid var(--kaya);border-radius:4px}
+.moments{list-style:none;margin:0;padding:0;border-top:1px solid var(--seam)}
+.moments li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px 32px;padding:28px 0;border-bottom:1px solid var(--seam)}
+.moments h3{margin-bottom:10px}
+.moments p:last-child{margin-bottom:0}
+.moments .button{justify-self:start;align-self:start}
+.columns{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px 72px;align-items:start}
+.columns h2{margin-bottom:20px}
+.lead{font-family:var(--display);font-weight:500;font-size:1.3rem;line-height:1.5}
+.checks{margin:0;padding:0;list-style:none}
+.checks li{padding:14px 0;border-top:1px solid var(--seam)}
+.checks strong{display:block}
+.checks span{color:var(--moss)}
+.lesson-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:64px}
+
+/* BesoGo editor, dark room and kaya board */
+.board{min-height:320px}
+.besogo-container{background:var(--mat);color:var(--shell);border-radius:3px;overflow:hidden}
+.besogo-container:focus-visible{outline:3px solid var(--kaya-light)}
+.besogo-svg-board{fill:var(--kaya)}
+.besogo-svg-lines{stroke:var(--kaya-line);stroke-width:2.5;fill:none}
+.besogo-svg-hoshi{stroke:var(--kaya-line);stroke-width:13}
+.besogo-svg-blackStone{fill:var(--slate);stroke:var(--slate);stroke-width:2}
+.besogo-svg-whiteStone{fill:var(--shell);stroke:#b9ac90;stroke-width:2}
+.besogo-svg-greyStone{fill:#7c8780;stroke:#7c8780}
+.besogo-panels{padding:8px 14px}
+.besogo-container button,.besogo-container input[type=button]{background:var(--room);border:1px solid var(--seam);border-radius:3px;color:var(--shell);cursor:pointer}
+.besogo-container button{height:34px;width:34px;margin:2px}
+.besogo-container button:hover,.besogo-container input[type=button]:hover{border-color:var(--kaya-light)}
+.besogo-container input{font:400 .95rem var(--body);padding:4px 8px}
+.besogo-container input[type=text],.besogo-container textarea,.besogo-gameInfo input{background:var(--room);color:var(--shell);border:1px solid var(--seam);border-radius:3px}
+.besogo-control svg [fill=black]{fill:var(--shell)}
+.besogo-control svg [stroke=black]{stroke:var(--shell)}
+.besogo-tool button,.besogo-tool button:hover{background:var(--moss)}
+.besogo-playerInfo{font:700 .95rem/1.4 var(--body)}
+.besogo-blackInfo{background:var(--slate);color:var(--shell)}
+.besogo-whiteInfo{background:var(--shell);color:var(--slate)}
+.besogo-comment{font:400 1.02rem/1.55 var(--body)}
+.besogo-comment>div{padding:6px 2px}
+.besogo-comment input[type=button]{margin:0 0 6px 6px}
+/* The coach writes the notes in the SGF, so lessons only show them. */
+#game .besogo-comment input[title^=Edit]{display:none}
+#game .besogo-tree{flex:0 0 72px}
+.besogo-gameInfo{clear:both;width:100%;font-size:.95rem}
+.besogo-gameInfo td,.besogo-gameInfo tr{border-color:var(--seam)}
+.besogo-tree{background:var(--room);border-radius:3px}
+
+@media (max-width:860px){
+  .opening{grid-template-columns:1fr;padding-top:36px;padding-bottom:56px}
+  .problem{max-width:520px}
+  .columns{grid-template-columns:1fr}
+  .moments li{grid-template-columns:1fr;row-gap:18px}
+}
+@media (max-width:560px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .lesson-list{background:linear-gradient(90deg,var(--kaya) 72px,var(--mat) 72px)}
+  .lesson-list li{grid-template-columns:72px 1fr;background:linear-gradient(var(--kaya-line),var(--kaya-line)) 35px 0/2px 100% no-repeat,linear-gradient(var(--kaya-line),var(--kaya-line)) 0 50%/72px 2px no-repeat}
+  .stone{width:46px;height:46px;font-size:1.15rem}
+  .lesson-list .about{padding:18px}
+}
